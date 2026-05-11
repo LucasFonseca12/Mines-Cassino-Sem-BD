@@ -77,7 +77,7 @@ function atualizarInterfaceSaldo() {
 }
 
 function atualizarInterfaceAposta() {
-  const novaAposta = lerNumeroStorage("totalAposta");
+  const novaAposta = 0;
   animarNumero(caixaApostaEl, valorAposta, novaAposta);
   valorAposta = novaAposta;
 }
