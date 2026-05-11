@@ -5,6 +5,10 @@ function reiniciarJogoOculto() {
   if (malha) malha.innerHTML = "";
 
   const saldoFinal = localStorage.getItem("saldoGlobal");
+
+  window.salvarPartida(jogo.jogadasTotais, saldoFinal); // função no lugar adequado
+
+
   jogo.resetarAtributos();
   localStorage.removeItem("ultimaPartida");
 }

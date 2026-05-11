@@ -4,7 +4,7 @@ const caixaSaldoEl = document.getElementById("saldoCaixa"); // const corresponde
 let saldoAtual = Number(localStorage.getItem("saldoGlobal")); // let resgata o saldo do input (no primeiro uso); caso o usuário feche ou recarregue a aba sem querer, o valor para saldo será mantido. Para apagar, deve-se pressionar o botão sair
 function atualizarInterfaceSaldo() {
   saldoAtual = Number(localStorage.getItem("saldoGlobal"));
-  
+
   if (caixaSaldoEl) {
     // o saldo armazenado como variável global substituirá o texto inicial do h2
     if (saldoAtual) {
@@ -23,7 +23,7 @@ if (caixaApostaEl) {
   caixaApostaEl.innerHTML = `$ ${valorAposta}`;
 }
 
-function apostar(valorFicha) {
+/*function apostar(valorFicha) {
   // caso o saldo seja suficiente, o valor da ficha será acumulado em aposta, e descontado de saldo
   if (saldoAtual >= valorFicha) {
     valorAposta += valorFicha;
@@ -37,10 +37,10 @@ function apostar(valorFicha) {
     alert("Saldo insuficiente.");
     return;
   }
-}
+}*/
 
 // uso da função apostar utilizando os valores das fichas correspondentes como parâmetro (valorFicha)
-document.getElementById("btn-apostar-dez").addEventListener("click", () => {
+/*document.getElementById("btn-apostar-dez").addEventListener("click", () => {
   apostar(10);
 });
 
@@ -52,13 +52,18 @@ document
 
 document.getElementById("btn-apostar-cem").addEventListener("click", () => {
   apostar(100);
-});
+});*/
 
 function atualizarInterfaceAposta() {
   // exibe o valor de aposta atualizado de campojogo.js, definido pelo dev Giovanni. Quando o jogo é finalizado, a aposta será sempre zerada
 
-  caixaApostaEl.innerHTML = jogo.aposta; // pega o valor atualizado de aposta (de campojogo.js)
-  valorAposta = 0; // estabelece o mesmo valor para a var local para evitar conflitos
+  const valorResetado = jogo.aposta;
+
+  caixaApostaEl.innerHTML = `$ ${valorResetado}`;
+
+  valorAposta = 0;
+
+  localStorage.setItem("totalAposta", 0);
 }
 
 jogo.addEventListener("atualizarAposta", atualizarInterfaceAposta); // quando o jogo executar atualizarAposta em resetarAtributos(), a função acima será chamada, exibindo o valor corretamente
